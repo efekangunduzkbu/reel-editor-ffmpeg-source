@@ -1,0 +1,1 @@
+libglvnd has no separate licence file. Its licence terms are in README.md (section "libglvnd itself ... is licensed as follows", plus the per-file notices it lists), copied here unchanged from stage-45-x11__60-libglvnd.tar.xz.

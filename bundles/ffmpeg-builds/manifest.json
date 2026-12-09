@@ -1,0 +1,1872 @@
+{
+ "bundle": "ffmpeg-builds",
+ "pins": {
+  "linux-x86_64": "n9.1-15-gf808c539ae-gpl-2026-12-08",
+  "windows-x86_64": "n9.1-15-gf808c539ae-gpl-2026-12-08"
+ },
+ "complete": true,
+ "missing": [],
+ "components": [
+  {
+   "component": "ffmpeg",
+   "repo": "https://github.com/FFmpeg/FFmpeg",
+   "revision": "f808c539ae0d367d5f5a484d06741108ae4ab51f",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "ffmpeg-f808c539ae.tar.xz",
+   "sha256": "f34720ed4c80d260a9d5c5b7297866d9931aaabad303b80456043c9178b5d924",
+   "size": 12339832
+  },
+  {
+   "component": "recipe",
+   "repo": "https://github.com/BtbN/FFmpeg-Builds",
+   "revision": "451e14d68f79cb7aa7916ff7f50961fc306ffb1f",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "recipe-FFmpeg-Builds-451e14d68f.tar.xz",
+   "sha256": "ff7a0e59cd41d0115ca19b8cd7d07d0ff96fa4c39ac974e1bb87e37379181b13",
+   "size": 54692
+  },
+  {
+   "component": "10-mingw-std-threads.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "10-mingw-std-threads_f6fe5dc5a067e90cd8b37a748b33962ac2eb09f3b486b287265803070dbf02d2.tar.xz",
+   "repo": "https://github.com/meganz/mingw-std-threads.git",
+   "revision": "c931bac289dd431f1dd30fc4a5d1a7be36668073",
+   "download": "git-mini-clone \"https://github.com/meganz/mingw-std-threads.git\" \"c931bac289dd431f1dd30fc4a5d1a7be36668073\" \".\"",
+   "pins": [
+    "windows-x86_64"
+   ],
+   "file": "stage-10-mingw-std-threads.tar.xz",
+   "sha256": "d04cc6a1c5e64ba690539623f60d42bb0c5adb93e8deb01a498ee2b39d576f9e",
+   "size": 28064
+  },
+  {
+   "component": "10-mingw.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "10-mingw_59ef2b7d3bc46ede32aee74bd14dc9b1cb8e5fa8bf0a839edb8e7d9f8d2dd69b.tar.xz",
+   "repo": "https://git.code.sf.net/p/mingw-w64/mingw-w64.git",
+   "revision": "41eb042358a52011b35350392130dcdc94a8ead8",
+   "download": "retry-tool sh -c \"rm -rf mingw && git clone 'https://git.code.sf.net/p/mingw-w64/mingw-w64.git' mingw\" && cd mingw && git checkout \"41eb042358a52011b35350392130dcdc94a8ead8\"",
+   "pins": [
+    "windows-x86_64"
+   ],
+   "file": "stage-10-mingw.tar.xz",
+   "sha256": "775962ef79af1bfd43895bd8eabd5ec7690dd4b24024999c0410014df89d880b",
+   "size": 9899576
+  },
+  {
+   "component": "10-xorg-macros.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "10-xorg-macros_4cc4d5b80fc71eb608dd47d9a2e05d5d724e1d7f93cb06a56141d73e90108378.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/xorg/util/macros.git",
+   "revision": "ea1e15a4909ac8b03b2c5a08ac3810b385985157",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/xorg/util/macros.git\" \"ea1e15a4909ac8b03b2c5a08ac3810b385985157\" \".\"",
+   "pins": [
+    "linux-x86_64"
+   ],
+   "file": "stage-10-xorg-macros.tar.xz",
+   "sha256": "af2a4837141237dc2bd662bbadeaf321aff7151dd09d17047ae162727be23d84",
+   "size": 23524
+  },
+  {
+   "component": "20-libiconv.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "20-libiconv_403321f6141d08f8b68d604364bfd75ca1faaf5df7c8f3e9eade1f7c33021d66.tar.xz",
+   "repo": "https://git.savannah.gnu.org/git/libiconv.git",
+   "revision": "baaba39736e3b498e1597bf0e5e899b1f753fb01",
+   "download": "retry-tool sh -c \"rm -rf iconv && git clone 'git://git.git.savannah.gnu.org/libiconv.git' iconv\" && git -C iconv checkout \"baaba39736e3b498e1597bf0e5e899b1f753fb01\"\ncd iconv && retry-tool sh -c \"rm -rf gnulib && git clone --filter=blob:none 'https://github.com/coreutils/gnulib.git' gnulib\" && git -C gnulib checkout \"f9e4c24e9bf3f878a11505a8d06bec965f0fca02\" && rm -rf gnulib/.git",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-20-libiconv.tar.xz",
+   "sha256": "1ab8931fe9e7e08ba3f2b61d1b544adf96fb23b8ee774d784c2fe206d52d0237",
+   "size": 7598784
+  },
+  {
+   "component": "20-zlib.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "20-zlib_1f8208a10e33c8bceba8f2d56f7a2de21085f157cf7964d1b62a3de71d3ab099.tar.xz",
+   "repo": "https://github.com/madler/zlib.git",
+   "revision": "99623ef7097352da7993ba614161fd6a311e046e",
+   "download": "git-mini-clone \"https://github.com/madler/zlib.git\" \"99623ef7097352da7993ba614161fd6a311e046e\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-20-zlib.tar.xz",
+   "sha256": "453fec3f0c8c169192d429ffda3313d485bd54a3cf1da594c42e944010851cf1",
+   "size": 1322388
+  },
+  {
+   "component": "25-fftw3.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "25-fftw3_1581349d67a82ca37f45cb6245c51643a2a241f600236a7b0d4708d86e5268df.tar.xz",
+   "repo": "https://github.com/FFTW/fftw3.git",
+   "revision": "a7b679c528330cf6258253d6dcf5ec90552e6c93",
+   "download": "git-mini-clone \"https://github.com/FFTW/fftw3.git\" \"a7b679c528330cf6258253d6dcf5ec90552e6c93\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-25-fftw3.tar.xz",
+   "sha256": "82389577ce13a9e70063a98edb1abc54bc2ab7a97656110628a11c17d40df00c",
+   "size": 400176
+  },
+  {
+   "component": "25-fribidi.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "25-fribidi_924a7ec7a3bcaf1ffc119726881b5184b9d1b863d6527c9eb8f8f4974c72de11.tar.xz",
+   "repo": "https://github.com/fribidi/fribidi.git",
+   "revision": "15393e4937aa95bcf865d92143735746aeb654fa",
+   "download": "git-mini-clone \"https://github.com/fribidi/fribidi.git\" \"15393e4937aa95bcf865d92143735746aeb654fa\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-25-fribidi.tar.xz",
+   "sha256": "f1615d3565667b3613d2c8e06bf4a04080ce78642eed85774f6b36e461b453d3",
+   "size": 899984
+  },
+  {
+   "component": "25-gmp.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "25-gmp_1d5cbab57e558f8c8a2f54ae3db944036f2ee527e62f98267dcce76d44ab6db8.tar.xz",
+   "repo": "https://github.com/BtbN/gmplib.git",
+   "revision": "f9095918ead819c0a2340232891b5acac24b8085",
+   "download": "git-mini-clone \"https://github.com/BtbN/gmplib.git\" \"f9095918ead819c0a2340232891b5acac24b8085\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-25-gmp.tar.xz",
+   "sha256": "2e8f98e848cb56efa4a0d77d411ba2c3f8f6b9eb4c4f2a9cbb4e699b861d551c",
+   "size": 1721200
+  },
+  {
+   "component": "25-libogg.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "25-libogg_bdea5ee518d129340be457dcc11c2cef63053ac3c827e71311caff1dd3c43339.tar.xz",
+   "repo": "https://github.com/xiph/ogg.git",
+   "revision": "06a5e0262cdc28aa4ae6797627a783b5010440f0",
+   "download": "git-mini-clone \"https://github.com/xiph/ogg.git\" \"06a5e0262cdc28aa4ae6797627a783b5010440f0\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-25-libogg.tar.xz",
+   "sha256": "3c815f2e302a5cef3694a8becb48f392b708ca8c174cb7284f89db2c2e8f8ba8",
+   "size": 221144
+  },
+  {
+   "component": "25-libpng.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "25-libpng_b116ca028e8b2e89b20250fa746a61d8b3bcd84e2c835b620e00b3ec7168c1e7.tar.xz",
+   "repo": "https://github.com/glennrp/libpng.git",
+   "revision": "5408ee7a2e56555cc4b0acc4051ae241fee38cf3",
+   "download": "git-mini-clone \"https://github.com/glennrp/libpng.git\" \"5408ee7a2e56555cc4b0acc4051ae241fee38cf3\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-25-libpng.tar.xz",
+   "sha256": "23704a0d6b62c4d45cef114ba335a29928b357744ec5664ca9edc5e77e0c5ed4",
+   "size": 807808
+  },
+  {
+   "component": "25-libxml2.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "25-libxml2_5cf7714299cc0179cbdfa80f24a5a8c8865e5410f9c37e2fc68e082caf601474.tar.xz",
+   "repo": "https://github.com/GNOME/libxml2.git",
+   "revision": "21c8223ac091b81d5914c52eb20b1b063e29cb92",
+   "download": "git-mini-clone \"https://github.com/GNOME/libxml2.git\" \"21c8223ac091b81d5914c52eb20b1b063e29cb92\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-25-libxml2.tar.xz",
+   "sha256": "e968b8d9e263455632e28cec6264367a3e366435a360c3029506328624ef6b08",
+   "size": 1768716
+  },
+  {
+   "component": "25-openssl.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "25-openssl_8c4985fba3e65ef5a4af4c0669169d8efe76f316f31578ac3c55e270e722d2c1.tar.xz",
+   "repo": "https://github.com/openssl/openssl.git",
+   "revision": "openssl-3.6.5",
+   "download": "git-mini-clone \"https://github.com/openssl/openssl.git\" \"openssl-3.6.5\" \".\"\ngit submodule update --init --recursive --depth=1",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-25-openssl.tar.xz",
+   "sha256": "a196bb6a93b4eb04012a92f52c6c9439d219cf88148342bae6330bbb34c28a7b",
+   "size": 138606932
+  },
+  {
+   "component": "25-xz.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "25-xz_daef3ed3e8b06207b56a32643c8090edad0c5dd10dbc130c3432434bbe4ee9b3.tar.xz",
+   "repo": "https://github.com/tukaani-project/xz.git",
+   "revision": "f54febc540607b3bdee0a0e6793355df2a7e9f61",
+   "download": "git-mini-clone \"https://github.com/tukaani-project/xz.git\" \"f54febc540607b3bdee0a0e6793355df2a7e9f61\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-25-xz.tar.xz",
+   "sha256": "5abdf0ef32bd01746cfdf3a670cd281bf4aa77e84158bacaffafb0a11c7b5e8c",
+   "size": 1077004
+  },
+  {
+   "component": "45-brotli.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "45-brotli_ee849c3a347ddacd6612050bb8f0c6e462227eb8d491efe76f28213db0d084b7.tar.xz",
+   "repo": "https://github.com/google/brotli.git",
+   "revision": "3dce8720b74194027c7b4cf42dee5bd159786df5",
+   "download": "git-mini-clone \"https://github.com/google/brotli.git\" \"3dce8720b74194027c7b4cf42dee5bd159786df5\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-45-brotli.tar.xz",
+   "sha256": "57452d6aa01a4c3a1a855b51c8533e232397ed2b783f2521a30e3305b29e2a61",
+   "size": 29682156
+  },
+  {
+   "component": "45-fonts/25-freetype.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "25-freetype_8fd04146ad8819b8a82c3fb6be8db214d06276fec9475d7bfdf05a82ed04c7da.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/freetype/freetype.git",
+   "revision": "dbb00e529e69a2be629a9ef98498e4f9b188aab1",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/freetype/freetype.git\" \"dbb00e529e69a2be629a9ef98498e4f9b188aab1\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-45-fonts__25-freetype.tar.xz",
+   "sha256": "d560a1ed0c81bec8302118e043c379dc36a99080422445ec9640e89a87399654",
+   "size": 1748516
+  },
+  {
+   "component": "45-fonts/35-fontconfig.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "35-fontconfig_596c5e1faeb91e3ead2363dfb00ca42d2630c21b001680f3ca12455023289ada.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/fontconfig/fontconfig.git",
+   "revision": "bb21be622280981392c0335fc22202fbba46d247",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/fontconfig/fontconfig.git\" \"bb21be622280981392c0335fc22202fbba46d247\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-45-fonts__35-fontconfig.tar.xz",
+   "sha256": "87051b0ac3f7b51008de4941aed6b908a72b484ba27b5e2b31a5e22d50a764f1",
+   "size": 479240
+  },
+  {
+   "component": "45-fonts/45-harfbuzz.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "45-harfbuzz_bd1d8cff4ddaf7012a50497ea084a1e2c08a4bed59f75bf3b64f06382989ba8f.tar.xz",
+   "repo": "https://github.com/harfbuzz/harfbuzz.git",
+   "revision": "8f1a4e0634a35182e5dd04401edcf57acf5eb12e",
+   "download": "git-mini-clone \"https://github.com/harfbuzz/harfbuzz.git\" \"8f1a4e0634a35182e5dd04401edcf57acf5eb12e\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-45-fonts__45-harfbuzz.tar.xz",
+   "sha256": "6d841fe0c2021ed6e6807a882473451238baf1e77b7dda6039e44985a9b468cf",
+   "size": 21308216
+  },
+  {
+   "component": "45-fonts/50-freetype.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-freetype_8fd04146ad8819b8a82c3fb6be8db214d06276fec9475d7bfdf05a82ed04c7da.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/freetype/freetype.git",
+   "revision": "dbb00e529e69a2be629a9ef98498e4f9b188aab1",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/freetype/freetype.git\" \"dbb00e529e69a2be629a9ef98498e4f9b188aab1\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-45-fonts__50-freetype.tar.xz",
+   "sha256": "d560a1ed0c81bec8302118e043c379dc36a99080422445ec9640e89a87399654",
+   "size": 1748516
+  },
+  {
+   "component": "45-lcms2.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "45-lcms2_d5ecbf96e7f54f3bf612b93fe91ea030d86f0872ef0eaed074e66b458e92931d.tar.xz",
+   "repo": "https://github.com/mm2/Little-CMS.git",
+   "revision": "ed288c301bd85eaabcb9e1ae0f73540c5f129e1e",
+   "download": "git-mini-clone \"https://github.com/mm2/Little-CMS.git\" \"ed288c301bd85eaabcb9e1ae0f73540c5f129e1e\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-45-lcms2.tar.xz",
+   "sha256": "22525c59199e3ae84d4f79b03f66c478bff43a235d5bfed826652becade759bc",
+   "size": 3779312
+  },
+  {
+   "component": "45-libffi.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "45-libffi_dd6877169ecc40ae3296aef2c3c6b76adb170b356351d13126a5fff71fe6c5be.tar.xz",
+   "repo": "https://github.com/libffi/libffi.git",
+   "revision": "de7afe7aa9e8ab7ac36429428a7222caae1e7988",
+   "download": "git-mini-clone \"https://github.com/libffi/libffi.git\" \"de7afe7aa9e8ab7ac36429428a7222caae1e7988\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-45-libffi.tar.xz",
+   "sha256": "fe83395204b31ea0929fe870a12fbd9b4c92f9aaee4d98761470e9cbc47102dc",
+   "size": 500860
+  },
+  {
+   "component": "45-libsamplerate.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "45-libsamplerate_0810498d6a2fa7146ea7d224b33501c0e4ea37740e12902f1ffa9ab432f4213c.tar.xz",
+   "repo": "https://github.com/libsndfile/libsamplerate.git",
+   "revision": "0844c208f683527c08ea8a80acc13b398aa9c8bf",
+   "download": "git-mini-clone \"https://github.com/libsndfile/libsamplerate.git\" \"0844c208f683527c08ea8a80acc13b398aa9c8bf\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-45-libsamplerate.tar.xz",
+   "sha256": "d56eee4c1aa6bf556ecdbb6ea53e0f2c225d3883142bba7614ccc523bb8aa676",
+   "size": 3082516
+  },
+  {
+   "component": "45-libudfread.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "45-libudfread_fd3762aa44b177492e9294237da9af64f7c2a22b97658e6e2a5395d1ae3a13c0.tar.xz",
+   "repo": "https://code.videolan.org/videolan/libudfread.git",
+   "revision": "b0bc6957e7e07d5f35391f210596d9eb71cffdd9",
+   "download": "git-mini-clone \"https://code.videolan.org/videolan/libudfread.git\" \"b0bc6957e7e07d5f35391f210596d9eb71cffdd9\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-45-libudfread.tar.xz",
+   "sha256": "a0ecc66401177ceff2f387dc03e08598da6cd2e3ef4f6d0f1ca3d4f800570bd6",
+   "size": 92896
+  },
+  {
+   "component": "45-libunibreak.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "45-libunibreak_9840c7d2fbb383ebf040f4f344a24f8885f914fb5a297e6b639c62a4a4114442.tar.xz",
+   "repo": "https://github.com/adah1972/libunibreak.git",
+   "revision": "ff24f284a567a006c183b3507b6c650d6ec68b94",
+   "download": "git-mini-clone \"https://github.com/adah1972/libunibreak.git\" \"ff24f284a567a006c183b3507b6c650d6ec68b94\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-45-libunibreak.tar.xz",
+   "sha256": "438a86040eab8de96c2ec79c04225334c92d75ba366381ca82612c616f00997e",
+   "size": 235192
+  },
+  {
+   "component": "45-libvorbis.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "45-libvorbis_0ab43e5711b2585b0c19dd71023f5852d755c633bda0215caad53dc63c62a644.tar.xz",
+   "repo": "https://github.com/xiph/vorbis.git",
+   "revision": "1b75110b5a2754ba1931d82dd83cb822b266a21d",
+   "download": "git-mini-clone \"https://github.com/xiph/vorbis.git\" \"1b75110b5a2754ba1931d82dd83cb822b266a21d\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-45-libvorbis.tar.xz",
+   "sha256": "18b96a65b1a999cad7e08e1fc88def3f72d293cb4fb6c8588708769be902a353",
+   "size": 997316
+  },
+  {
+   "component": "45-opencl.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "45-opencl_703faf883e8d4622bb1b941c34761053b8240d9e546757a8a0ee56fe32f70ce3.tar.xz",
+   "repo": "https://github.com/KhronosGroup/OpenCL-Headers.git",
+   "revision": "82f60316cc142e7b21dc1d8983b26de18858fbd9",
+   "download": "git-mini-clone \"https://github.com/KhronosGroup/OpenCL-Headers.git\" \"82f60316cc142e7b21dc1d8983b26de18858fbd9\" \"headers\"\ngit-mini-clone \"https://github.com/KhronosGroup/OpenCL-ICD-Loader.git\" \"d0be526adb156de7f701024acc811182c984d4c5\" loader",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-45-opencl.tar.xz",
+   "sha256": "77c0528cd535b53bf73c15f9e7ca78f5947aeb6636ebd5dca68598235ec6ea84",
+   "size": 140904
+  },
+  {
+   "component": "45-pcre2.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "45-pcre2_98ce5f9abc7a533de38bc41ea9041b3f40b043b8652e392c1a2153ee7f9fa331.tar.xz",
+   "repo": "https://github.com/PCRE2Project/pcre2.git",
+   "revision": "49d26bca00694ae940adde6d8bd056d8bfc168fa",
+   "download": "git-mini-clone \"https://github.com/PCRE2Project/pcre2.git\" \"49d26bca00694ae940adde6d8bd056d8bfc168fa\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-45-pcre2.tar.xz",
+   "sha256": "fdf7a19326186d6640d9210f738f9f77b1ae0227fc3802d76d3a1b0c87e99f79",
+   "size": 4060732
+  },
+  {
+   "component": "45-pixman.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "45-pixman_a4f16920307ea3cbc2959ae98ff36d8ca366b4d3b9ab8baf8ab4d7ba97348019.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/pixman/pixman.git",
+   "revision": "b88b92e512a33a222e08352e87ff90a57d33c7b5",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/pixman/pixman.git\" \"b88b92e512a33a222e08352e87ff90a57d33c7b5\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-45-pixman.tar.xz",
+   "sha256": "c05576dbdcbe2558ae344722c8857a8c536ca5f42562114b443684d027bb4288",
+   "size": 673832
+  },
+  {
+   "component": "45-pulseaudio.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "45-pulseaudio_8a14976061510b4cec84e36c6056c6dbf61ced8ffeaef5a29b96fd319058c6be.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/pulseaudio/pulseaudio.git",
+   "revision": "819f2c06ccdc105739e1c714de968f2af1d3e205",
+   "download": "git clone --filter=blob:none \"https://gitlab.freedesktop.org/pulseaudio/pulseaudio.git\" . && git checkout \"819f2c06ccdc105739e1c714de968f2af1d3e205\"",
+   "pins": [
+    "linux-x86_64"
+   ],
+   "file": "stage-45-pulseaudio.tar.xz",
+   "sha256": "30b2a5b8539b47bbfceb9e7ad3a1082020a041e934ce3884a6563044cfd940b9",
+   "size": 1624552
+  },
+  {
+   "component": "45-vmaf.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "45-vmaf_cb22395f5ad8546281e11320052f83a787913011e7769855ecd9a20c3b438805.tar.xz",
+   "repo": "https://github.com/Netflix/vmaf.git",
+   "revision": "cf677baaa039723876fff8c2677164f25102e684",
+   "download": "git-mini-clone \"https://github.com/Netflix/vmaf.git\" \"cf677baaa039723876fff8c2677164f25102e684\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-45-vmaf.tar.xz",
+   "sha256": "755f399678c9d77ad855a9cf2f58a392077495301ca4dad2aa5c20ec215488f1",
+   "size": 16581448
+  },
+  {
+   "component": "45-x11/10-xcbproto.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "10-xcbproto_9fad797257dd224f8e576a6f2c52c9e59d29d8c97f1770678e33051b478c42ba.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/xorg/proto/xcbproto.git",
+   "revision": "dea37a7033abfdef3376dc9ad5e8756e9fee959b",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/xorg/proto/xcbproto.git\" \"dea37a7033abfdef3376dc9ad5e8756e9fee959b\" \".\"",
+   "pins": [
+    "linux-x86_64"
+   ],
+   "file": "stage-45-x11__10-xcbproto.tar.xz",
+   "sha256": "2a582c12260af651ab37559ea032fdb8dd1362eb8d9bfb28f819d9328664362c",
+   "size": 105672
+  },
+  {
+   "component": "45-x11/10-xproto.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "10-xproto_1aeee7bbb0cf339d20d6f7dfc16ea02f54348663e781781e624ebec374c85e41.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/xorg/proto/xorgproto.git",
+   "revision": "6d3907b6d5dc4aa7d7ee6ee5d7d8714e7466630b",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/xorg/proto/xorgproto.git\" \"6d3907b6d5dc4aa7d7ee6ee5d7d8714e7466630b\" \".\"",
+   "pins": [
+    "linux-x86_64"
+   ],
+   "file": "stage-45-x11__10-xproto.tar.xz",
+   "sha256": "83959d27b8de523289d0024cd5b6f0563374e89445a2ebc0a198a6ab6be5637b",
+   "size": 699464
+  },
+  {
+   "component": "45-x11/10-xtrans.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "10-xtrans_b41af1c6913f15c4007f45375796b3cfe701cce8003bc6a1682f8f6952fea4c2.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/xorg/lib/libxtrans.git",
+   "revision": "79f6b0bfe2170496e8c37626043d009f4cd3f1e1",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/xorg/lib/libxtrans.git\" \"79f6b0bfe2170496e8c37626043d009f4cd3f1e1\" \".\"",
+   "pins": [
+    "linux-x86_64"
+   ],
+   "file": "stage-45-x11__10-xtrans.tar.xz",
+   "sha256": "c33d0f6e6a8da2eaba716f1c0d4951a24a1f80291de7947ac96773c7d55df232",
+   "size": 43652
+  },
+  {
+   "component": "45-x11/20-libxau.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "20-libxau_8144e82dbddb1c5a8ac1ef670f5a78a7474aaf2dd418aebb50e572e40dbc5244.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/xorg/lib/libxau.git",
+   "revision": "be1daeb909f1d678e7859ac1555e90b4e768d5c4",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/xorg/lib/libxau.git\" \"be1daeb909f1d678e7859ac1555e90b4e768d5c4\" \".\"",
+   "pins": [
+    "linux-x86_64"
+   ],
+   "file": "stage-45-x11__20-libxau.tar.xz",
+   "sha256": "a7299f558f2528881442e4d506a33229de3418cf27a13e8527a785587cfad2a4",
+   "size": 15816
+  },
+  {
+   "component": "45-x11/30-libxcb.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "30-libxcb_b726a13312015f4989cdad46973d54ad0166fa98b8be5f602ef12a6e6ee640fa.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/xorg/lib/libxcb.git",
+   "revision": "aa7f3256060451ad65a38feeccf792f44181a4e0",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/xorg/lib/libxcb.git\" \"aa7f3256060451ad65a38feeccf792f44181a4e0\" \".\"",
+   "pins": [
+    "linux-x86_64"
+   ],
+   "file": "stage-45-x11__30-libxcb.tar.xz",
+   "sha256": "200c53d48d6f7fa0b98b0ee4f209cd259981a54e0504bcfd40e978cff7aa11d3",
+   "size": 121952
+  },
+  {
+   "component": "45-x11/40-libx11.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "40-libx11_a9e6199242cb60f9c140202b5876f8a766830046956fc1ff354d20dd937ce535.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/xorg/lib/libx11.git",
+   "revision": "bf893321132251b17b5224fa8830787b45aec4f6",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/xorg/lib/libx11.git\" \"bf893321132251b17b5224fa8830787b45aec4f6\" \".\"",
+   "pins": [
+    "linux-x86_64"
+   ],
+   "file": "stage-45-x11__40-libx11.tar.xz",
+   "sha256": "ba047a76953798630503804a739771926b6dff9125cf9e2ef1502970377ba9f2",
+   "size": 1372260
+  },
+  {
+   "component": "45-x11/50-libxext.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libxext_80cda1ac761fcd49a6b50b35204f0ee8095b1d3c6eee20aaedface66339cb930.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/xorg/lib/libxext.git",
+   "revision": "4770cdff013c036ba4f043b2c895d1b0bfeb0973",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/xorg/lib/libxext.git\" \"4770cdff013c036ba4f043b2c895d1b0bfeb0973\" \".\"",
+   "pins": [
+    "linux-x86_64"
+   ],
+   "file": "stage-45-x11__50-libxext.tar.xz",
+   "sha256": "b0373c605a7410bcc35ac21d9402a57d88258afc56abce1a9a7c933f966980ce",
+   "size": 73808
+  },
+  {
+   "component": "45-x11/50-libxfixes.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libxfixes_4acbf40e34bde40cc02a3ca7bfbe4f995614b2336b4c2cc54b2ef7e2e467e3a1.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/xorg/lib/libxfixes.git",
+   "revision": "156e1e39c518f0443073e9c27071e4eceb02e3c0",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/xorg/lib/libxfixes.git\" \"156e1e39c518f0443073e9c27071e4eceb02e3c0\" \".\"",
+   "pins": [
+    "linux-x86_64"
+   ],
+   "file": "stage-45-x11__50-libxfixes.tar.xz",
+   "sha256": "4ca09daf67a919f115794b1870405bf728abe2194496b09a9aec45614fae4c6d",
+   "size": 13084
+  },
+  {
+   "component": "45-x11/50-libxi.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libxi_e29e42e338ab74b289addd4c1b52cdc77ea04c1b1e98acbcf75ff42cf508454e.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/xorg/lib/libxi.git",
+   "revision": "9584453906a144fb8b4dbe92d9bf79219391f8e1",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/xorg/lib/libxi.git\" \"9584453906a144fb8b4dbe92d9bf79219391f8e1\" \".\"",
+   "pins": [
+    "linux-x86_64"
+   ],
+   "file": "stage-45-x11__50-libxi.tar.xz",
+   "sha256": "ce1f4ab5ceecd7e269791cc85249e22ceff2edf8c1e4e235d5d9365b0154c8bf",
+   "size": 102508
+  },
+  {
+   "component": "45-x11/50-libxinerama.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libxinerama_b40ddb6fc2eb0358c52550267771e219e59a9ebf505067e68f021782ba70f60a.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/xorg/lib/libxinerama.git",
+   "revision": "92d8f35d672537721dcd3a071d04306aa065c29b",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/xorg/lib/libxinerama.git\" \"92d8f35d672537721dcd3a071d04306aa065c29b\" \".\"",
+   "pins": [
+    "linux-x86_64"
+   ],
+   "file": "stage-45-x11__50-libxinerama.tar.xz",
+   "sha256": "6bd79ddb50ec46f36a945d98b52a301e74ff5fdc334179032e3b9e9ad1a0844c",
+   "size": 10228
+  },
+  {
+   "component": "45-x11/50-libxrender.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libxrender_c5d6752a681b90655b20a81ad19ddfc2fa5472de5ac066c708028567ac9744e8.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/xorg/lib/libxrender.git",
+   "revision": "3aff9046bc91b31cc3dd6974876c29bc309a250a",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/xorg/lib/libxrender.git\" \"3aff9046bc91b31cc3dd6974876c29bc309a250a\" \".\"",
+   "pins": [
+    "linux-x86_64"
+   ],
+   "file": "stage-45-x11__50-libxrender.tar.xz",
+   "sha256": "f2ab86e44881325047c27924652ca16ffbbb7ca1e086c2afd3bc4fea2297b5df",
+   "size": 54772
+  },
+  {
+   "component": "45-x11/50-libxscrnsaver.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libxscrnsaver_d90dbbdf8a54b4276be03a3fbddc8a18f9a57d8724dd4a6a3ecb8eb5ee21f3d9.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/xorg/lib/libxscrnsaver.git",
+   "revision": "723953c9a8dba44bcb1866cf06a54be74fbb8089",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/xorg/lib/libxscrnsaver.git\" \"723953c9a8dba44bcb1866cf06a54be74fbb8089\" \".\"",
+   "pins": [
+    "linux-x86_64"
+   ],
+   "file": "stage-45-x11__50-libxscrnsaver.tar.xz",
+   "sha256": "2d9e3e9ae5bb373da821b0df38d8e6a237a2c4ea75a75876cc79584ef5ebffe8",
+   "size": 14296
+  },
+  {
+   "component": "45-x11/50-libxxf86vm.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libxxf86vm_29a29d882e2dba537c9f2ac9316fecace15213b329c459bdeacca346e13f43a8.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/xorg/lib/libxxf86vm.git",
+   "revision": "cf0c73fe2d5847eec3fb966487769f460c722cc4",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/xorg/lib/libxxf86vm.git\" \"cf0c73fe2d5847eec3fb966487769f460c722cc4\" \".\"",
+   "pins": [
+    "linux-x86_64"
+   ],
+   "file": "stage-45-x11__50-libxxf86vm.tar.xz",
+   "sha256": "9aa1dec2be04ee69af9a6416c8dc54d73f448e8a02570862cccc00f595de6a53",
+   "size": 14636
+  },
+  {
+   "component": "45-x11/60-libglvnd.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "60-libglvnd_8d1781ea6a98a5440656e8d0441842721b3384cc749679b5e04bab9d020ddd6f.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/glvnd/libglvnd.git",
+   "revision": "8731041dbd78566bffafb5145aec8b8df8b5260e",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/glvnd/libglvnd.git\" \"8731041dbd78566bffafb5145aec8b8df8b5260e\" \".\"",
+   "pins": [
+    "linux-x86_64"
+   ],
+   "file": "stage-45-x11__60-libglvnd.tar.xz",
+   "sha256": "7a54eeb51ff7f3fac5098d0bd916c4f1b14b3c90ceb0cce51d01941e5a4271db",
+   "size": 493316
+  },
+  {
+   "component": "45-x11/60-libxcursor.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "60-libxcursor_899caf3541ff1f0fdf3a60cbc483877819b6bc6b8fc6d56ae9863dd95d5b4a45.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/xorg/lib/libxcursor.git",
+   "revision": "15efad7ccd035f5d1ddc8d437e047569d1775fa7",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/xorg/lib/libxcursor.git\" \"15efad7ccd035f5d1ddc8d437e047569d1775fa7\" \".\"",
+   "pins": [
+    "linux-x86_64"
+   ],
+   "file": "stage-45-x11__60-libxcursor.tar.xz",
+   "sha256": "57eda1fbe993ed4b18aab8fdde01cd63f3b3daea916a7b81eeaef41232125d22",
+   "size": 35136
+  },
+  {
+   "component": "45-x11/60-libxrandr.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "60-libxrandr_3a3ad120ee1b6bdbef49d3838ab77e9fd9399c83e3a68c1be15562716567b36c.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/xorg/lib/libxrandr.git",
+   "revision": "cc7082d2af97458dbb6d7e4bbda7b8884030e05f",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/xorg/lib/libxrandr.git\" \"cc7082d2af97458dbb6d7e4bbda7b8884030e05f\" \".\"",
+   "pins": [
+    "linux-x86_64"
+   ],
+   "file": "stage-45-x11__60-libxrandr.tar.xz",
+   "sha256": "f77d3a6f65a31018e971a80478a18c5a4b3a76249b6edd03ef9b485f32810291",
+   "size": 25428
+  },
+  {
+   "component": "45-x11/60-libxv.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "60-libxv_cda840dfd0f852c6535789148438618900c0a214b03a010c02ff1364a5499e02.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/xorg/lib/libxv.git",
+   "revision": "f315ec50fcad9bdbaed46c3e78dc5e7fe209f933",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/xorg/lib/libxv.git\" \"f315ec50fcad9bdbaed46c3e78dc5e7fe209f933\" \".\"",
+   "pins": [
+    "linux-x86_64"
+   ],
+   "file": "stage-45-x11__60-libxv.tar.xz",
+   "sha256": "88e0c71a6029b17ba24fbe7a4763ddc98322760a61ddd3fd94cb5ed3ca1beeaf",
+   "size": 22788
+  },
+  {
+   "component": "45-xxhash.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "45-xxhash_bd6cb2c4a3818a2c9aff0a6e71938353859e5dd853899b68b21f1bf05c93473c.tar.xz",
+   "repo": "https://github.com/Cyan4973/xxHash.git",
+   "revision": "2ec67caeb18ec15ae60c0853174331089acddfc0",
+   "download": "git-mini-clone \"https://github.com/Cyan4973/xxHash.git\" \"2ec67caeb18ec15ae60c0853174331089acddfc0\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-45-xxhash.tar.xz",
+   "sha256": "a35005c7437d505785b1e0f10467b47905a02f1aa09afb659e780c2096e22e6d",
+   "size": 752456
+  },
+  {
+   "component": "45-zstd.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "45-zstd_447488e5d51da4962d3ea1c68f29689578efb51ac7bfa61ea4aa4e2503d7987f.tar.xz",
+   "repo": "https://github.com/facebook/zstd.git",
+   "revision": "de6359d7ea2949afa1407ed2fc2423777ebf1e23",
+   "download": "git-mini-clone \"https://github.com/facebook/zstd.git\" \"de6359d7ea2949afa1407ed2fc2423777ebf1e23\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-45-zstd.tar.xz",
+   "sha256": "fe589c33cbacf95daaaa69ef3e3de2b181245a564e3c5d798bb7c654434ed737",
+   "size": 1909344
+  },
+  {
+   "component": "47-vulkan/40-vulkan-headers.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "40-vulkan-headers_b7a9b005b1ca2170dd27a9184e441380e13ecee1420459d1fe67ae57f4f7dc5b.tar.xz",
+   "repo": "https://github.com/KhronosGroup/Vulkan-Headers.git",
+   "revision": "v1.4.368",
+   "download": "git-mini-clone \"https://github.com/KhronosGroup/Vulkan-Headers.git\" \"v1.4.368\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-47-vulkan__40-vulkan-headers.tar.xz",
+   "sha256": "e3b1af6db05061ef875299a02856cc09551bd24363783c0eaa46db1411716e6e",
+   "size": 1970440
+  },
+  {
+   "component": "47-vulkan/45-vulkan-loader.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "45-vulkan-loader_070921beefb8c309978a67a1e2685e5db5022a3ed15a8354daea0a8153c67b47.tar.xz",
+   "repo": "https://github.com/BtbN/Vulkan-Shim-Loader.git",
+   "revision": "65b3936528cd92eb4ea3de485d03f858a3850484",
+   "download": "git-mini-clone \"https://github.com/BtbN/Vulkan-Shim-Loader.git\" \"65b3936528cd92eb4ea3de485d03f858a3850484\" \".\"\ngit-mini-clone \"https://github.com/KhronosGroup/Vulkan-Headers.git\" \"v1.4.368\" Vulkan-Headers",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-47-vulkan__45-vulkan-loader.tar.xz",
+   "sha256": "2cc48d3c0e69a4fcd43831bc987deddcc6013089ede8171a87dddf0c7e9f940e",
+   "size": 1972696
+  },
+  {
+   "component": "47-vulkan/50-shaderc.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-shaderc_9a157e54724b4499a3af1eab37a7d8b6da37c236fbf8917cb118adc75ed5cea7.tar.xz",
+   "repo": "https://github.com/google/shaderc.git",
+   "revision": "05814952134d09f8b54ae925afe578fc341cf6c1",
+   "download": "git-mini-clone \"https://github.com/google/shaderc.git\" \"05814952134d09f8b54ae925afe578fc341cf6c1\" \".\"\n./utils/git-sync-deps || exit 0",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-47-vulkan__50-shaderc.tar.xz",
+   "sha256": "e761e0698681a6c4582b836df38f376ad744c25787a8df9e0b899211b38f0bee",
+   "size": 8055684
+  },
+  {
+   "component": "47-vulkan/55-spirv-cross.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "55-spirv-cross_8877def49401ef91048ae6cd5b111f9941463f362aca4045efd3f5f015705139.tar.xz",
+   "repo": "https://github.com/KhronosGroup/SPIRV-Cross.git",
+   "revision": "57e4efcc84112abcd426dc5ec248b5339bee04f2",
+   "download": "git-mini-clone \"https://github.com/KhronosGroup/SPIRV-Cross.git\" \"57e4efcc84112abcd426dc5ec248b5339bee04f2\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-47-vulkan__55-spirv-cross.tar.xz",
+   "sha256": "dd8639a58d4c764fee2feec427a3e87cde2b971c4db5884699a171bd346278d0",
+   "size": 1084384
+  },
+  {
+   "component": "47-vulkan/60-spirv-headers.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "60-spirv-headers_fa97c71552c767fe86d0ba1d3e0430a5c4b4cc328e1edaa309deb9cccdc0ac02.tar.xz",
+   "repo": "https://github.com/KhronosGroup/SPIRV-Headers.git",
+   "revision": "5c6004e758e0c80185ef2cee93ae5c10fa342a5b",
+   "download": "git-mini-clone \"https://github.com/KhronosGroup/SPIRV-Headers.git\" \"5c6004e758e0c80185ef2cee93ae5c10fa342a5b\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-47-vulkan__60-spirv-headers.tar.xz",
+   "sha256": "25665cdc8dd194cf4b5c17431d58b9e0ed7a2e90d2af6c71c96691e1fb4ca7a1",
+   "size": 240836
+  },
+  {
+   "component": "50-amf.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-amf_0a3d21afc1753f7c9484a2ede293000bc3129fbdd3dcd942ebe98ff7c59c9fed.tar.xz",
+   "repo": "https://github.com/GPUOpen-LibrariesAndSDKs/AMF.git",
+   "revision": "57ee0cfb0e1a08d9041f77435653794c1b012be0",
+   "download": "git-mini-clone \"https://github.com/GPUOpen-LibrariesAndSDKs/AMF.git\" \"57ee0cfb0e1a08d9041f77435653794c1b012be0\" \".\"\nrm -rf .git Thirdparty",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-amf.tar.xz",
+   "sha256": "81a362b4774f77325889efd1bd7db797f9306ca0c85341f296135ca29581aded",
+   "size": 4183568
+  },
+  {
+   "component": "50-aom.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-aom_ade4a77dbc4f7f48f203200b943b707f2edb9f8f83a31e36be3a7e9ba2085971.tar.xz",
+   "repo": "https://aomedia.googlesource.com/aom",
+   "revision": "aac27b8f291ed449fac576bcce0ad0ca189be851",
+   "download": "git-mini-clone \"https://aomedia.googlesource.com/aom\" \"aac27b8f291ed449fac576bcce0ad0ca189be851\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-aom.tar.xz",
+   "sha256": "99c3b809f75044c614651f5df824ea65919d256d73298f4e96f51dd9832cbd5e",
+   "size": 4742580
+  },
+  {
+   "component": "50-avisynth.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-avisynth_09112360783a8cde193ba760374f2fd9aff89af88da1526b4a0b91314597eb26.tar.xz",
+   "repo": "https://github.com/AviSynth/AviSynthPlus.git",
+   "revision": "5da089a5889a69ebacc25139c7718b4ab12f3cfb",
+   "download": "git-mini-clone \"https://github.com/AviSynth/AviSynthPlus.git\" \"5da089a5889a69ebacc25139c7718b4ab12f3cfb\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-avisynth.tar.xz",
+   "sha256": "ad15eeec432af30f431eca7cc209a7d782a3a551611b0058c81d8318dd4708c8",
+   "size": 9881632
+  },
+  {
+   "component": "50-chromaprint.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-chromaprint_79d7c7c976ae5fe8caf2f98804282f4517c7e7366a05287d4a46893593abe42e.tar.xz",
+   "repo": "https://github.com/acoustid/chromaprint.git",
+   "revision": "3b38c100022bdfb49be7797c4828a476f1621d55",
+   "download": "git-mini-clone \"https://github.com/acoustid/chromaprint.git\" \"3b38c100022bdfb49be7797c4828a476f1621d55\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-chromaprint.tar.xz",
+   "sha256": "176cb37a34479a8bd6b5c3fd38b38772bc05d8d41ee96b0d3eca2bf2a7fd4105",
+   "size": 1222716
+  },
+  {
+   "component": "50-dav1d.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-dav1d_7ffa7ae20ca42b5edc47c2380ad699ab0445d386946c41be05b9d7a4e3f1be54.tar.xz",
+   "repo": "https://code.videolan.org/videolan/dav1d.git",
+   "revision": "6c7bee685677fd997a431302be4fea8ea4017606",
+   "download": "git-mini-clone \"https://code.videolan.org/videolan/dav1d.git\" \"6c7bee685677fd997a431302be4fea8ea4017606\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-dav1d.tar.xz",
+   "sha256": "b43e003088f1a534046b05086b35fa0c9865b54437e7abb556f02e5a0e52c654",
+   "size": 1048808
+  },
+  {
+   "component": "50-davs2.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-davs2_a2d3a5d05dbd810e7a33f41ca77f70f1775ab8318ffe3e1b365105e8ad813d7e.tar.xz",
+   "repo": "https://github.com/pkuvcl/davs2.git",
+   "revision": "b41cf117452e2d73d827f02d3e30aa20f1c721ac",
+   "download": "git-mini-clone \"https://github.com/pkuvcl/davs2.git\" \"b41cf117452e2d73d827f02d3e30aa20f1c721ac\" \".\"\ngit fetch --unshallow",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-davs2.tar.xz",
+   "sha256": "d0a0add86227d62cc00bc12ca59abf87919618d2c5344cc4bcc09b44997ec352",
+   "size": 335336
+  },
+  {
+   "component": "50-dvd/30-libdvdcss.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "30-libdvdcss_8e6c469595eeef1d2ca7962b68faabe5531518009472d449f700665a616bc66c.tar.xz",
+   "repo": "https://code.videolan.org/videolan/libdvdcss.git",
+   "revision": "811ce97a1d4d1c9d936f4b2707f533a9ef768251",
+   "download": "git-mini-clone \"https://code.videolan.org/videolan/libdvdcss.git\" \"811ce97a1d4d1c9d936f4b2707f533a9ef768251\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-dvd__30-libdvdcss.tar.xz",
+   "sha256": "51cf2dfeac354f4709f8a95eb0b9ad1653ed6f3950f60aa87975a875f972ba00",
+   "size": 83568
+  },
+  {
+   "component": "50-dvd/40-libdvdread.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "40-libdvdread_05480a48c37dea2502d831aa7dd0b71c28c6d32cfabf95e0cbb16512fe45d8f0.tar.xz",
+   "repo": "https://code.videolan.org/videolan/libdvdread.git",
+   "revision": "0f30df53125b564ef45903714403ce0a1e6c5e9e",
+   "download": "git-mini-clone \"https://code.videolan.org/videolan/libdvdread.git\" \"0f30df53125b564ef45903714403ce0a1e6c5e9e\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-dvd__40-libdvdread.tar.xz",
+   "sha256": "8fba765c2ca353f915478cdf31d48858dae378959a5bfca1426c9e3d4389b195",
+   "size": 103932
+  },
+  {
+   "component": "50-dvd/50-libdvdnav.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libdvdnav_20088474345356fbabc64ef14250d1f5ed698d04d2facb7d73dddfc9ace7b684.tar.xz",
+   "repo": "https://code.videolan.org/videolan/libdvdnav.git",
+   "revision": "8147ccd35e5aae4afdd21171cf7b6b4d8f179d28",
+   "download": "git-mini-clone \"https://code.videolan.org/videolan/libdvdnav.git\" \"8147ccd35e5aae4afdd21171cf7b6b4d8f179d28\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-dvd__50-libdvdnav.tar.xz",
+   "sha256": "3a4340d80ed9f4639638a187b64199d5f35050bca7af8c874bdb1f1351a606e3",
+   "size": 85120
+  },
+  {
+   "component": "50-ffnvcodec.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-ffnvcodec_cb0ed43b23374c3bfc7beedfb32a54f07d7c9e226849ff5b3fe68525c052dbb1.tar.xz",
+   "repo": "https://github.com/FFmpeg/nv-codec-headers.git",
+   "revision": "f2053071ea93137255b6dcf42e9b4c9e0965a44e",
+   "download": "git-mini-clone \"https://github.com/FFmpeg/nv-codec-headers.git\" \"f2053071ea93137255b6dcf42e9b4c9e0965a44e\" \"ffnvcodec\"\ngit-mini-clone \"https://github.com/FFmpeg/nv-codec-headers.git\" \"ced4f8eba3ba5dd431932cba17928f0dffdaeb2b\" ffnvcodec2\ngit-mini-clone \"https://github.com/FFmpeg/nv-codec-headers.git\" \"833faee5f7b8d3f56444347c587f4aed11ee213f\" ffnvcodec3",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-ffnvcodec.tar.xz",
+   "sha256": "aa2e74ffce757b5e7eb9ef9e192ee6cbf1f4218d7e20320a30392d90ae283cb8",
+   "size": 74976
+  },
+  {
+   "component": "50-frei0r.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-frei0r_9f364bb83b3e8a107238e75c6d341427658fe3886652b0ad3ccad8eca935e931.tar.xz",
+   "repo": "https://github.com/dyne/frei0r.git",
+   "revision": "f09dad3aeb8160244febac49589e47a1513549d4",
+   "download": "git-mini-clone \"https://github.com/dyne/frei0r.git\" \"f09dad3aeb8160244febac49589e47a1513549d4\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-frei0r.tar.xz",
+   "sha256": "9d6a480c1c50e5012d559a989119245b06878d5f3753d36e2352968407c21c5f",
+   "size": 4179008
+  },
+  {
+   "component": "50-gme.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-gme_48ac90ef353516d12b8a47213782914821c429dd9f82099d79df79a82ed8c246.tar.xz",
+   "repo": "https://github.com/libgme/game-music-emu.git",
+   "revision": "8238afd9503a59ffcec0e2685584d5ce819ad7c6",
+   "download": "git-mini-clone \"https://github.com/libgme/game-music-emu.git\" \"8238afd9503a59ffcec0e2685584d5ce819ad7c6\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-gme.tar.xz",
+   "sha256": "c70a2a8034b8666a662ee64a7b4f644434521722c718b29334c52ec45b3cdc31",
+   "size": 263212
+  },
+  {
+   "component": "50-kvazaar.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-kvazaar_4b26b5f3277dec582c0f0e6d11464b280679f2cea6312fa58958af0c55c7eedd.tar.xz",
+   "repo": "https://github.com/ultravideo/kvazaar.git",
+   "revision": "ec7562da7f5971f9fa3f984db358371e74bf3c7d",
+   "download": "git-mini-clone \"https://github.com/ultravideo/kvazaar.git\" \"ec7562da7f5971f9fa3f984db358371e74bf3c7d\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-kvazaar.tar.xz",
+   "sha256": "b836478ea0c703466b0f8c8cac55bf44ed0ebdd859d98a79dc38a7a4137886bf",
+   "size": 596960
+  },
+  {
+   "component": "50-lcevcdec.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-lcevcdec_5effbd3dfde9c8a34161fe63f3d2719f719f753d673214bab0af28a82717f400.tar.xz",
+   "repo": "https://github.com/v-novaltd/LCEVCdec.git",
+   "revision": "e295d8438ba554bc541fb269baa9cbd567b626a8",
+   "download": "git-mini-clone \"https://github.com/v-novaltd/LCEVCdec.git\" \"e295d8438ba554bc541fb269baa9cbd567b626a8\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-lcevcdec.tar.xz",
+   "sha256": "edb8d0571858feb4352acd14d208b3a20c27b99059f6376dad8dc3491b3fd629",
+   "size": 1932152
+  },
+  {
+   "component": "50-libaribb24.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libaribb24_3dd74ffb861f7ef9133dab074b9845408d84ebc49db9aee5d91829efba6d52ce.tar.xz",
+   "repo": "https://github.com/nkoriyama/aribb24.git",
+   "revision": "5e9be272f96e00f15a2f3c5f8ba7e124862aec38",
+   "download": "git-mini-clone \"https://github.com/nkoriyama/aribb24.git\" \"5e9be272f96e00f15a2f3c5f8ba7e124862aec38\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-libaribb24.tar.xz",
+   "sha256": "5cf8f306b9c1254115ee9fdcce5389a8f36d338c55c7acf91b5fd4934ab6876a",
+   "size": 34116
+  },
+  {
+   "component": "50-libaribcaption.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libaribcaption_0a0d5fec72319a6cbe8fb7e19cfe1d4cae7adccf28af0ad37479b60609e19cbf.tar.xz",
+   "repo": "https://github.com/xqq/libaribcaption.git",
+   "revision": "d59c9d6403645dd7e8098b02b887a6723b15259b",
+   "download": "git-mini-clone \"https://github.com/xqq/libaribcaption.git\" \"d59c9d6403645dd7e8098b02b887a6723b15259b\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-libaribcaption.tar.xz",
+   "sha256": "d39399e451240564c7ea998253dc6c335da083ffa5a4d86cb41e04f13c67c175",
+   "size": 207816
+  },
+  {
+   "component": "50-libass.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libass_011032146164e8e7c81ddfec8e6c59188307499c526e5178c25c27b6987b1db8.tar.xz",
+   "repo": "https://github.com/libass/libass.git",
+   "revision": "21b5a54fceff49c126c201d4b51c6445287a5072",
+   "download": "git-mini-clone \"https://github.com/libass/libass.git\" \"21b5a54fceff49c126c201d4b51c6445287a5072\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-libass.tar.xz",
+   "sha256": "abb1519682082683c82a72a9939dd89c8da8855f92d482d0a2fcab66336664dc",
+   "size": 282616
+  },
+  {
+   "component": "50-libbluray.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libbluray_a1a442d109f9d870cbf1476c1b5e866e0c037080b2a6394cc0b7fc70f5c4248b.tar.xz",
+   "repo": "https://code.videolan.org/videolan/libbluray.git",
+   "revision": "4613535451af402c6d72665e8cd88be1b29c9158",
+   "download": "git-mini-clone \"https://code.videolan.org/videolan/libbluray.git\" \"4613535451af402c6d72665e8cd88be1b29c9158\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-libbluray.tar.xz",
+   "sha256": "0bf8c70b5b66a1b253d6e13461314bfe36f5d3967f43105064366384b7b949d9",
+   "size": 454172
+  },
+  {
+   "component": "50-libcurl/40-libpsl.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "40-libpsl_d75e45f208ca7cee1ab547a3bfde9164e7df831db7a12b5cf103e220fd680ab5.tar.xz",
+   "repo": "https://github.com/rockdaboot/libpsl.git",
+   "revision": "88331dae18f1824ab033f7e77880cf65814fc21a",
+   "download": "git-mini-clone \"https://github.com/rockdaboot/libpsl.git\" \"88331dae18f1824ab033f7e77880cf65814fc21a\" \".\"\ngit-mini-clone \"https://github.com/publicsuffix/list.git\" \"ee4f2faaca9387a7cf3d433e68484b82c9542543\" list",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-libcurl__40-libpsl.tar.xz",
+   "sha256": "d4d58ae467ce7cb506fe6b63dc5c55b438a67bd80773468d4d7d29a547dcda2c",
+   "size": 2508936
+  },
+  {
+   "component": "50-libcurl/40-nghttp2.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "40-nghttp2_e5958680090d7df2ad2f8bfccd5ea652492418a98c98a1c1b364e814ec130939.tar.xz",
+   "repo": "https://github.com/nghttp2/nghttp2.git",
+   "revision": "c785bf23f9d77966085ae1b32717f3e8c8d12090",
+   "download": "git-mini-clone \"https://github.com/nghttp2/nghttp2.git\" \"c785bf23f9d77966085ae1b32717f3e8c8d12090\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-libcurl__40-nghttp2.tar.xz",
+   "sha256": "608c2521e5cc1ad645c7ccd61ddefd6177222fbf94c1cdbe08dd7e4410f4fe39",
+   "size": 714308
+  },
+  {
+   "component": "50-libcurl/40-nghttp3.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "40-nghttp3_90e01537f4943f047e5ca41f95b7a757a0a206bf09022c3df5bb385012dbe741.tar.xz",
+   "repo": "https://github.com/ngtcp2/nghttp3.git",
+   "revision": "e06a63ac6a0267149b480cd7fe04c8ea9a366d9e",
+   "download": "git-mini-clone \"https://github.com/ngtcp2/nghttp3.git\" \"e06a63ac6a0267149b480cd7fe04c8ea9a366d9e\" \".\"\ngit submodule update --init --recursive --depth=1 lib/sfparse",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-libcurl__40-nghttp3.tar.xz",
+   "sha256": "859a852f45c1b0c7f9513ee1e758ccfd5cfda394d245827e841d3d141cc3ad62",
+   "size": 204948
+  },
+  {
+   "component": "50-libcurl/40-ngtcp2.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "40-ngtcp2_432eeadcc0919c19ca67e0337741f41ed86d5ef53f535a2eddcf3668c0f4fd4a.tar.xz",
+   "repo": "https://github.com/ngtcp2/ngtcp2.git",
+   "revision": "9595a0dda7990b95cc2ff728d2524d7db0a8b7f3",
+   "download": "git-mini-clone \"https://github.com/ngtcp2/ngtcp2.git\" \"9595a0dda7990b95cc2ff728d2524d7db0a8b7f3\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-libcurl__40-ngtcp2.tar.xz",
+   "sha256": "2afd54f67e377c8fdd624fa79849eb7e71530daaa1fa9a7d7766b8672c5a015f",
+   "size": 493608
+  },
+  {
+   "component": "50-libcurl/50-libcurl.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libcurl_3a585480bc030759175508f44f558953b3d6153f6dd79102df7498dc3f40fd1a.tar.xz",
+   "repo": "https://github.com/curl/curl.git",
+   "revision": "d999cc6c6bb1f73ca60593355e522f97240317ad",
+   "download": "git-mini-clone \"https://github.com/curl/curl.git\" \"d999cc6c6bb1f73ca60593355e522f97240317ad\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-libcurl__50-libcurl.tar.xz",
+   "sha256": "4435a72a302c3cc88262f1322d228ba68e9dd56ff336719835cb4d9613054b9f",
+   "size": 2577888
+  },
+  {
+   "component": "50-libjxl/50-libjxl.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libjxl_ecdfbc56c22185bcf82280a2d56c3361391f5cb03ffd4ba911f380d47aeef662.tar.xz",
+   "repo": "https://github.com/libjxl/libjxl.git",
+   "revision": "a14f4e0ff32c07cbd19eae144c850e8bbfee2261",
+   "download": "git-mini-clone \"https://github.com/libjxl/libjxl.git\" \"a14f4e0ff32c07cbd19eae144c850e8bbfee2261\" \".\"\ngit submodule update --init --recursive --depth 1 --recommend-shallow third_party/highway",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-libjxl__50-libjxl.tar.xz",
+   "sha256": "3f289929f1078c474392e2750b3febfc6571c034a1231765600c05a497744133",
+   "size": 3205656
+  },
+  {
+   "component": "50-libmp3lame.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libmp3lame_a24c1634c6ccd9eea0519b83a13699d7d639a77d88294981d11b50d70e210908.tar.xz",
+   "repo": "https://svn.code.sf.net/p/lame/svn/trunk/lame",
+   "revision": "7153",
+   "download": "retry-tool sh -c \"rm -rf lame && svn checkout 'https://svn.code.sf.net/p/lame/svn/trunk/lame@7153' lame\" && cd lame\nautoreconf -i",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-libmp3lame.tar.xz",
+   "sha256": "17b359650a9a44ecb261f444e4d1461d6fdcbb10af9a74f54a716696583309f9",
+   "size": 1619172
+  },
+  {
+   "component": "50-libopus.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libopus_9ee57fc0404b5eae613d212b173865a697da171de9c2dd1ea41db5fc26cc9399.tar.xz",
+   "repo": "https://github.com/xiph/opus.git",
+   "revision": "f1afc4222aff7c5456d27581ec618ae64158fbe1",
+   "download": "git-mini-clone \"https://github.com/xiph/opus.git\" \"f1afc4222aff7c5456d27581ec618ae64158fbe1\" \".\"\n./autogen.sh",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-libopus.tar.xz",
+   "sha256": "4f7cc3758e5c80cbc85fa24c91e0f9341983d6a2f959e4f063f877460857834e",
+   "size": 262767476
+  },
+  {
+   "component": "50-libplacebo.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libplacebo_2731032033ed53298570a009ccad08948e672e617705e693f9f644d4004f8460.tar.xz",
+   "repo": "https://code.videolan.org/videolan/libplacebo.git",
+   "revision": "e608e5b799b6515af2689fddbbed66ffae7b724c",
+   "download": "git-mini-clone \"https://code.videolan.org/videolan/libplacebo.git\" \"e608e5b799b6515af2689fddbbed66ffae7b724c\" \".\"\ngit submodule update --init --recursive --depth=1 --filter=blob:none",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-libplacebo.tar.xz",
+   "sha256": "9074aff155f3c6fd516e6a1f52434c328d2c5290c0e72cea07a8bc3dfc72cf9f",
+   "size": 4760100
+  },
+  {
+   "component": "50-librist/40-mbedtls.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "40-mbedtls_82469976d7658ed31db477842607bd4036948e91b6b555b6cc497a042e487877.tar.xz",
+   "repo": "https://github.com/ARMmbed/mbedtls.git",
+   "revision": "v4.3.0",
+   "download": "git-mini-clone \"https://github.com/ARMmbed/mbedtls.git\" \"v4.3.0\" \".\"\ngit submodule update --init --recursive --depth=1",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-librist__40-mbedtls.tar.xz",
+   "sha256": "88ef4fc9d3707f900e8e5a7e94b6bd01a1e8417ef4271348f2007fb0fa2881f8",
+   "size": 5552156
+  },
+  {
+   "component": "50-librist/50-librist.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-librist_ee7a7c65a88bd5d13769d9c7f2903ee5faba358eb233b3bd469ed8d731add4f8.tar.xz",
+   "repo": "https://code.videolan.org/rist/librist.git",
+   "revision": "a911bee8904d88beb1ccd3349ff9a3de1cadc1a6",
+   "download": "git-mini-clone \"https://code.videolan.org/rist/librist.git\" \"a911bee8904d88beb1ccd3349ff9a3de1cadc1a6\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-librist__50-librist.tar.xz",
+   "sha256": "8d58d29c0584775bc65791c3eec80ec5605444fe1892bac6360df8c65bc419d0",
+   "size": 2815236
+  },
+  {
+   "component": "50-librsvg/10-glib.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "10-glib_69bfe787bee2a03cad908f5094afe051c9f80060fb0064f53d3e52612f5d186d.tar.xz",
+   "repo": "https://github.com/GNOME/glib.git",
+   "revision": "5cf924587ed152260d85c6ca8733546bcad5ee42",
+   "download": "git-mini-clone \"https://github.com/GNOME/glib.git\" \"5cf924587ed152260d85c6ca8733546bcad5ee42\" \".\"\ngit submodule update --init --recursive --depth=1\nmeson subprojects download proxy-libintl",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-librsvg__10-glib.tar.xz",
+   "sha256": "77340bb0192855d8f0e5566ae610b8a9c1d51c23f0be67312a9df128f8b5f9d4",
+   "size": 5967120
+  },
+  {
+   "component": "50-librsvg/20-cairo.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "20-cairo_e310758cea3334a40e6e1307b9111c2e8f2bfa30704d466cb2462acf2397579f.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/cairo/cairo.git",
+   "revision": "07adef44b00a9765e9bdb92c4e6f3772debc83c2",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/cairo/cairo.git\" \"07adef44b00a9765e9bdb92c4e6f3772debc83c2\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-librsvg__20-cairo.tar.xz",
+   "sha256": "093e8ee157cc90d5f58214596aef6ee9669216eb676a53d0310d15d97430f78f",
+   "size": 32865420
+  },
+  {
+   "component": "50-librsvg/30-pango.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "30-pango_5c9c98c4c5b83e696a401f8881ef20b4ebc4a42e59ccc1b2d2cf2695a3923c3c.tar.xz",
+   "repo": "https://github.com/GNOME/pango.git",
+   "revision": "6bd640fdbdfe4d751cc17e0fff25caa6a372d303",
+   "download": "git-mini-clone \"https://github.com/GNOME/pango.git\" \"6bd640fdbdfe4d751cc17e0fff25caa6a372d303\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-librsvg__30-pango.tar.xz",
+   "sha256": "b90f954d82102db50083a5a3353eb07419e4eb9b22f643ef6652d68ae3090da1",
+   "size": 1922268
+  },
+  {
+   "component": "50-librsvg/99-librsvg.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "99-librsvg_0eb8f4ae45540d8c81fc8df65958c5d11bf9c25ebcc91b45b1039214312413da.tar.xz",
+   "repo": "https://github.com/GNOME/librsvg.git",
+   "revision": "a6ab2529560de5e17551a9ca3ed9e8a9b9bc9a2e",
+   "download": "git-mini-clone \"https://github.com/GNOME/librsvg.git\" \"a6ab2529560de5e17551a9ca3ed9e8a9b9bc9a2e\" \".\"\nmkdir .cargo && CARGO_HOME=\"$(mktemp -d)\" cargo vendor --versioned-dirs > .cargo/config.toml",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-librsvg__99-librsvg.tar.xz",
+   "sha256": "301b1129a979fc3f514522531a8398531136372c760f68dc593eafb78669210a",
+   "size": 28391368
+  },
+  {
+   "component": "50-libssh.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libssh_eb8de089b2e83cc071bf45db1ef1eebe4401deb060b00dd7e22761ee8d659c61.tar.xz",
+   "repo": "https://gitlab.com/libssh/libssh-mirror.git",
+   "revision": "5138d46fd3b844d525b05938bf55a6d0d924c8d2",
+   "download": "git-mini-clone \"https://gitlab.com/libssh/libssh-mirror.git\" \"5138d46fd3b844d525b05938bf55a6d0d924c8d2\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-libssh.tar.xz",
+   "sha256": "1fa0a45ab4fe5aa088e49b5ec078f4d90cc4d98ecacc13220d7a64169127d102",
+   "size": 841168
+  },
+  {
+   "component": "50-libtheora.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libtheora_c5b1505081f2493a61c94a64ef8eef6de9b851447fab834bd5f9b6e35ee1d008.tar.xz",
+   "repo": "https://github.com/xiph/theora.git",
+   "revision": "28fd5ec77f0ad0e07a371cef1047828116f6bd8a",
+   "download": "git-mini-clone \"https://github.com/xiph/theora.git\" \"28fd5ec77f0ad0e07a371cef1047828116f6bd8a\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-libtheora.tar.xz",
+   "sha256": "20484c605dc97c5dae22113128070d4387c07e7a8e08e41ef4a8a8d1dbf50730",
+   "size": 755048
+  },
+  {
+   "component": "50-libvpx.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libvpx_d15d0ce16e430fee3b9fa7a3f180a47e4b2e63a62f28fb34fb796ff723863930.tar.xz",
+   "repo": "https://chromium.googlesource.com/webm/libvpx",
+   "revision": "7e000a41a7727d5b9477dbbe5727431560d6a16c",
+   "download": "git-mini-clone \"https://chromium.googlesource.com/webm/libvpx\" \"7e000a41a7727d5b9477dbbe5727431560d6a16c\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-libvpx.tar.xz",
+   "sha256": "2010898b7f571f603096db7093b012f446da3c0f487ce33a7b85b42759eb6e22",
+   "size": 4463308
+  },
+  {
+   "component": "50-libwebp.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libwebp_c9a1c295bca1b9cb993ec0c0ae8ef946f0f9c6ef0c334502f63f329b9a586cc1.tar.xz",
+   "repo": "https://chromium.googlesource.com/webm/libwebp",
+   "revision": "67b8354c37d21f36d6d5cdd027ca0bcf94d3243d",
+   "download": "git-mini-clone \"https://chromium.googlesource.com/webm/libwebp\" \"67b8354c37d21f36d6d5cdd027ca0bcf94d3243d\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-libwebp.tar.xz",
+   "sha256": "7ed7463749b298722fa326f0cafbf00117fe5806cc1c19c1df9f958984b77a8f",
+   "size": 2247760
+  },
+  {
+   "component": "50-libzmq.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libzmq_e68f6ea67cc2e84e0b320f3a4b5538dc90d97142264dc310dd8bbcb5f989d9e2.tar.xz",
+   "repo": "https://github.com/zeromq/libzmq.git",
+   "revision": "46493370217ac135246617fa2f6ac819d8b61bfc",
+   "download": "git-mini-clone \"https://github.com/zeromq/libzmq.git\" \"46493370217ac135246617fa2f6ac819d8b61bfc\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-libzmq.tar.xz",
+   "sha256": "e68107a4ee5139d5a82d8f1074d5fef6845d5c199d65bdba22cfe46c38f7a2b4",
+   "size": 604396
+  },
+  {
+   "component": "50-lilv/96-lv2.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "96-lv2_1833e554a5a1760aa41062569225bbb9856f09f3c23d37301074d82a17b0624e.tar.xz",
+   "repo": "https://github.com/lv2/lv2.git",
+   "revision": "3c57dae600a5ad8d05acd53ee3490f7d91cb7be6",
+   "download": "git-mini-clone \"https://github.com/lv2/lv2.git\" \"3c57dae600a5ad8d05acd53ee3490f7d91cb7be6\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-lilv__96-lv2.tar.xz",
+   "sha256": "670d7f35faf418fd86cc5014cdea0d7f08bc37a6550cdffd5c0725dbf502ab71",
+   "size": 202268
+  },
+  {
+   "component": "50-lilv/96-serd.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "96-serd_85b62adf2841ea334e53cfaa67c987132eccf786c439583d021b39de09bb3f70.tar.xz",
+   "repo": "https://github.com/drobilla/serd.git",
+   "revision": "b621b0bc790d1e8102d3138ead16b974ddda8432",
+   "download": "git-mini-clone \"https://github.com/drobilla/serd.git\" \"b621b0bc790d1e8102d3138ead16b974ddda8432\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-lilv__96-serd.tar.xz",
+   "sha256": "3a5ae9e66705331f64eb2df912b681cb5a54b9f1784ce14d71ce544cb6113cb8",
+   "size": 178624
+  },
+  {
+   "component": "50-lilv/96-zix.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "96-zix_21e780c9ab8c0f8067c36bb53b76fcabc2dd828153b3f1ab082ed44281f62d13.tar.xz",
+   "repo": "https://github.com/drobilla/zix.git",
+   "revision": "17d632393f5addb6fa24dda2927b96515407cca7",
+   "download": "git-mini-clone \"https://github.com/drobilla/zix.git\" \"17d632393f5addb6fa24dda2927b96515407cca7\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-lilv__96-zix.tar.xz",
+   "sha256": "50312332fc123be727179b0f016e96307ae3f929d59d80b30dc7b1b56c21517f",
+   "size": 83820
+  },
+  {
+   "component": "50-lilv/97-sord.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "97-sord_6ef433b3c59e64a645002e31f929dfec02cbd979f0d70b5373173e1ca217125d.tar.xz",
+   "repo": "https://github.com/drobilla/sord.git",
+   "revision": "4b5232bb91e7f2f1b84df384494d073fabbcd312",
+   "download": "git-mini-clone \"https://github.com/drobilla/sord.git\" \"4b5232bb91e7f2f1b84df384494d073fabbcd312\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-lilv__97-sord.tar.xz",
+   "sha256": "31627364b3dc37fa5e97a5a0005e75aac0bfc1ecbe7407ac5e63543ba7074cba",
+   "size": 104372
+  },
+  {
+   "component": "50-lilv/98-sratom.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "98-sratom_a7e01a157b247bfecbce4a5c63016fa503ddd5703ffc208af3f81805a7d30535.tar.xz",
+   "repo": "https://github.com/lv2/sratom.git",
+   "revision": "9e8ee84eed502e6030ce8bb49694fd28542b08fc",
+   "download": "git-mini-clone \"https://github.com/lv2/sratom.git\" \"9e8ee84eed502e6030ce8bb49694fd28542b08fc\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-lilv__98-sratom.tar.xz",
+   "sha256": "195f6ecafd27362c1498b2ef5c747c41a0f74a23bd516e5ef41cd19291cc72a4",
+   "size": 21980
+  },
+  {
+   "component": "50-lilv/99-lilv.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "99-lilv_0543a3c15e7971c2371260e51aad5ead6ffbc7a539de39540a906ebf944d829d.tar.xz",
+   "repo": "https://github.com/lv2/lilv.git",
+   "revision": "4b8f30055fa5cb4134a2eb45fc1555bc04289314",
+   "download": "git-mini-clone \"https://github.com/lv2/lilv.git\" \"4b8f30055fa5cb4134a2eb45fc1555bc04289314\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-lilv__99-lilv.tar.xz",
+   "sha256": "5775dfb89e6b9fb6fef15b47b4c5245e740ba5ea62696ad3860e2a83fbe7d875",
+   "size": 116728
+  },
+  {
+   "component": "50-onevpl.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-onevpl_d2340b2351e126f6afa5d4f9357313ad40d6a34072f983e5fb61a1c2c2cc9926.tar.xz",
+   "repo": "https://github.com/intel/libvpl.git",
+   "revision": "412c5cffe3022d5ebb8a955c3b30afe7bd2e3929",
+   "download": "git-mini-clone \"https://github.com/intel/libvpl.git\" \"412c5cffe3022d5ebb8a955c3b30afe7bd2e3929\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-onevpl.tar.xz",
+   "sha256": "a4f64b15dc440076d7467cdb97ac67b60f2e0482959e9e170c7408c742bc2f52",
+   "size": 6138732
+  },
+  {
+   "component": "50-openal.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-openal_d0ee74236cdc86a1482a7b06a022390abd20fe848b6e03ba1fad17c90471ded0.tar.xz",
+   "repo": "https://github.com/kcat/openal-soft.git",
+   "revision": "0609c8df5848040a13d67d790ac65ed95fad265f",
+   "download": "git-mini-clone \"https://github.com/kcat/openal-soft.git\" \"0609c8df5848040a13d67d790ac65ed95fad265f\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-openal.tar.xz",
+   "sha256": "cbf6bd0a0a928b27c2f81a67622203a9dbbf071f5f59742ff453b7fdebba781a",
+   "size": 1232616
+  },
+  {
+   "component": "50-openapv.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-openapv_4ea0b15bda68ed7422640bd3558d7d79b4152a134e32ea2462c64514a16615f3.tar.xz",
+   "repo": "https://github.com/AcademySoftwareFoundation/openapv.git",
+   "revision": "3f0291391dbb1fbc27229b2543aad4ce778b0d72",
+   "download": "git-mini-clone \"https://github.com/AcademySoftwareFoundation/openapv.git\" \"3f0291391dbb1fbc27229b2543aad4ce778b0d72\" \".\"\ngit fetch --unshallow --filter=blob:none",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-openapv.tar.xz",
+   "sha256": "faad566a2d0d0cc43c56f142d1de3040d92e7afa0268d3ffe8ff3c3af48fa3b4",
+   "size": 104223460
+  },
+  {
+   "component": "50-opencore-amr.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-opencore-amr_5d7ec3b8ffdd0f32309a659256916e3286724f08acf0f625a4b4f1f9c17ebf7c.tar.xz",
+   "repo": "https://git.code.sf.net/p/opencore-amr/code",
+   "revision": "7dba8c32238418ce0b316a852b2224df586ca896",
+   "download": "git-mini-clone \"https://git.code.sf.net/p/opencore-amr/code\" \"7dba8c32238418ce0b316a852b2224df586ca896\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-opencore-amr.tar.xz",
+   "sha256": "a06c05d48d85f376d01caafc552de1735f6238049b368872e99184c9b0629d5c",
+   "size": 351940
+  },
+  {
+   "component": "50-openh264.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-openh264_a190744ec7bc191b9c0665346cb53732657397a33da8e7f6399d135ad681dc9d.tar.xz",
+   "repo": "https://github.com/cisco/openh264.git",
+   "revision": "1bca62311e447fd9c39fc93de2c4b96cd5ce971c",
+   "download": "git-mini-clone \"https://github.com/cisco/openh264.git\" \"1bca62311e447fd9c39fc93de2c4b96cd5ce971c\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-openh264.tar.xz",
+   "sha256": "26093575818350e51f3d5922621dd8fc2909fa1d0714008605440f0028ece9ee",
+   "size": 58591596
+  },
+  {
+   "component": "50-openjpeg.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-openjpeg_b35ab3ef10d52ce49eb8146e05af61e7560bf3b18aa2dd750cb5b083079caac4.tar.xz",
+   "repo": "https://github.com/uclouvain/openjpeg.git",
+   "revision": "8314119b067c0fc77834731168daaebd379fdb12",
+   "download": "git-mini-clone \"https://github.com/uclouvain/openjpeg.git\" \"8314119b067c0fc77834731168daaebd379fdb12\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-openjpeg.tar.xz",
+   "sha256": "ee3cbc01b6e8ef320a620c48d69345f543e30b5fe132fec06bf83ef2f7d7cb89",
+   "size": 1500112
+  },
+  {
+   "component": "50-openmpt.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-openmpt_80e3bda8740b8055c9db8b0a551d6da2f70002b9d19eefc7c5d840812b473710.tar.xz",
+   "repo": "https://github.com/OpenMPT/openmpt.git",
+   "revision": "ad7ba02b3fd1212e65cca02c41476af4368491ce",
+   "download": "git-mini-clone \"https://github.com/OpenMPT/openmpt.git\" \"ad7ba02b3fd1212e65cca02c41476af4368491ce\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-openmpt.tar.xz",
+   "sha256": "785ed52c92386d799a2946e5573bc26c0b3322f780e8004bcec255c2c4c13068",
+   "size": 20972244
+  },
+  {
+   "component": "50-rav1e.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-rav1e_b2d3a4caec12576416c156eb16b4f83433caf3dc3a8270ed0bfe4fb74098dd54.tar.xz",
+   "repo": "https://github.com/xiph/rav1e.git",
+   "revision": "31435de9d76fddd38f6dcc31d4014574cebb2092",
+   "download": "git-mini-clone \"https://github.com/xiph/rav1e.git\" \"31435de9d76fddd38f6dcc31d4014574cebb2092\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-rav1e.tar.xz",
+   "sha256": "4ed9a793bd9e09a313bccc44b1349ac52dab74ca98e5d328c127f21576ad9b4a",
+   "size": 2396300
+  },
+  {
+   "component": "50-rubberband.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-rubberband_5d3ca7b4a1f4c07ead3f23ba9c7a3736384a9394a34e41bf70a78075e0ed9593.tar.xz",
+   "repo": "https://github.com/breakfastquay/rubberband.git",
+   "revision": "e4296ac80b1170018a110bc326fd0d45a0eb27d6",
+   "download": "git-mini-clone \"https://github.com/breakfastquay/rubberband.git\" \"e4296ac80b1170018a110bc326fd0d45a0eb27d6\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-rubberband.tar.xz",
+   "sha256": "a67808d9fc59e17dce76dbacb71f6cca355b17c2be210f64d50b556a44e47f60",
+   "size": 219636
+  },
+  {
+   "component": "50-sdl.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-sdl_6c48f7858dad9dbc5a165fd057239052abab29e235383141635bae4213613508.tar.xz",
+   "repo": "https://github.com/libsdl-org/SDL.git",
+   "revision": "fe30456e94e89ef2cab50172121bffb7f7f50830",
+   "download": "git-mini-clone \"https://github.com/libsdl-org/SDL.git\" \"fe30456e94e89ef2cab50172121bffb7f7f50830\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-sdl.tar.xz",
+   "sha256": "ebc65e89e92d2f32e0856ff54ed10fd4c166261e6c9d387422fe39fbd4e89cb2",
+   "size": 5471788
+  },
+  {
+   "component": "50-snappy.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-snappy_321fc33fe352fb12cdc2e61068884fd17af73bdbdf1592ca3f509a9fbe7dc318.tar.xz",
+   "repo": "https://github.com/google/snappy.git",
+   "revision": "946606459314e55d029c85f9a8c46f8809467f0f",
+   "download": "git-mini-clone \"https://github.com/google/snappy.git\" \"946606459314e55d029c85f9a8c46f8809467f0f\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-snappy.tar.xz",
+   "sha256": "ba11b7fb6da28241f95d34e10bf79b817b04d60e38759666657f2ae222bf8c80",
+   "size": 874372
+  },
+  {
+   "component": "50-soxr.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-soxr_d24c000584012b62b406f09325af85575932219b972b87ab3e2b1037bdc97c6a.tar.xz",
+   "repo": "https://git.code.sf.net/p/soxr/code",
+   "revision": "945b592b70470e29f917f4de89b4281fbbd540c0",
+   "download": "git-mini-clone \"https://git.code.sf.net/p/soxr/code\" \"945b592b70470e29f917f4de89b4281fbbd540c0\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-soxr.tar.xz",
+   "sha256": "67d87ca91b4404e6468950e125fd1eb5467a0684d73cdeb518bdf9b8fe725579",
+   "size": 112200
+  },
+  {
+   "component": "50-srt.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-srt_c2c4430c44fde3976ff919a7dd84e2717d3bcd062e48d2a3687eb9a266404105.tar.xz",
+   "repo": "https://github.com/Haivision/srt.git",
+   "revision": "23af65f7dafb0f65b80312b859f80aeece557924",
+   "download": "git-mini-clone \"https://github.com/Haivision/srt.git\" \"23af65f7dafb0f65b80312b859f80aeece557924\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-srt.tar.xz",
+   "sha256": "8393747c7570363331245c533d3d4cd10983fc40e4db0a4e95d8ba04d138df71",
+   "size": 1510536
+  },
+  {
+   "component": "50-svtav1.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-svtav1_39af65cdcf7144a6624639a3681e4d37c7f29dc03fd8df65d3b676acc098bdc7.tar.xz",
+   "repo": "https://github.com/AOMediaCodec/SVT-AV1.git",
+   "revision": "5fdf6b2f373bd96256bb6b45f892077b1b4431d9",
+   "download": "git clone \"https://github.com/AOMediaCodec/SVT-AV1.git\" . && git checkout \"5fdf6b2f373bd96256bb6b45f892077b1b4431d9\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-svtav1.tar.xz",
+   "sha256": "4a81a54ad5ba8494e4c12d9ec20b3c9c5a5fd4d33178c1ad96fd28c32cc717a2",
+   "size": 9684984
+  },
+  {
+   "component": "50-twolame.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-twolame_b034b56f3c8caa730922980b6e8aca15c6f3b46e3fa98d3229c337aeb7858f71.tar.xz",
+   "repo": "https://github.com/njh/twolame.git",
+   "revision": "6fced852d4d5cfad58cf9dbe3ea619b08e87d398",
+   "download": "git-mini-clone \"https://github.com/njh/twolame.git\" \"6fced852d4d5cfad58cf9dbe3ea619b08e87d398\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-twolame.tar.xz",
+   "sha256": "1f0fb1db2ab7348ba5ebd25f44c2062e6ddf3da5cdd24568b3b3799859e2a0e9",
+   "size": 360472
+  },
+  {
+   "component": "50-uavs3d.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-uavs3d_f5c1983f0fc2360d5846298e08a8f89f2f345caa3beb83100ca9b48eff5ded6b.tar.xz",
+   "repo": "https://github.com/uavs3/uavs3d.git",
+   "revision": "0e20d2c291853f196c68922a264bcd8471d75b68",
+   "download": "git clone \"https://github.com/uavs3/uavs3d.git\" . && git checkout \"0e20d2c291853f196c68922a264bcd8471d75b68\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-uavs3d.tar.xz",
+   "sha256": "c0e2a2d10fde509d91bda37d071c6e76ad0f20fe39e3ca71d9253768838d3b49",
+   "size": 308576
+  },
+  {
+   "component": "50-vaapi/30-libpciaccess.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "30-libpciaccess_b3e004fbf30751af158a0d60af0dd36c0630bb6f3ac325bb9e060642ffa67802.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/xorg/lib/libpciaccess.git",
+   "revision": "e33aa5fd28f63b9842e36c1a8a954577eec042e3",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/xorg/lib/libpciaccess.git\" \"e33aa5fd28f63b9842e36c1a8a954577eec042e3\" \".\"",
+   "pins": [
+    "linux-x86_64"
+   ],
+   "file": "stage-50-vaapi__30-libpciaccess.tar.xz",
+   "sha256": "8796ee826acb222d083d4e0cfa95c550f6b3a2cd56619a3f37f8688b264a9281",
+   "size": 64372
+  },
+  {
+   "component": "50-vaapi/40-libdrm.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "40-libdrm_9114248ca20a20fc214b7749e245b77a5592f89f75ae02d388a22a24331bca01.tar.xz",
+   "repo": "https://gitlab.freedesktop.org/mesa/drm.git",
+   "revision": "33fab8cbca7f7581e955a675597d14412702edc4",
+   "download": "git-mini-clone \"https://gitlab.freedesktop.org/mesa/drm.git\" \"33fab8cbca7f7581e955a675597d14412702edc4\" \".\"",
+   "pins": [
+    "linux-x86_64"
+   ],
+   "file": "stage-50-vaapi__40-libdrm.tar.xz",
+   "sha256": "d8738983216cc6a3a519d8ac0a02b1872a999e1a762b8f2f7bad729e352595e6",
+   "size": 416840
+  },
+  {
+   "component": "50-vaapi/50-libva.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-libva_12e3a5b0a3669406b4688f3654f98f2f2973e69b901b6d9e933d6a616f59f300.tar.xz",
+   "repo": "https://github.com/intel/libva.git",
+   "revision": "f052e984e0c8bf10784198cc311b23c567b1367f",
+   "download": "git-mini-clone \"https://github.com/intel/libva.git\" \"f052e984e0c8bf10784198cc311b23c567b1367f\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-vaapi__50-libva.tar.xz",
+   "sha256": "639aa46efe9098debd50c882bbc19d86304ca3f23265bd55906c65d2484ce360",
+   "size": 230028
+  },
+  {
+   "component": "50-vapoursynth.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-vapoursynth_f4eee5d1a9eee892e98591d1d5f16b2996098e481920a44246d39a1535e0ef19.tar.xz",
+   "repo": "https://github.com/vapoursynth/vapoursynth.git",
+   "revision": "R82",
+   "download": "git-mini-clone \"https://github.com/vapoursynth/vapoursynth.git\" \"R82\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-vapoursynth.tar.xz",
+   "sha256": "1dfd1baea150eeb4097c3ca18111a6fc9159afea559a656a894c1ffa9d974a2f",
+   "size": 834248
+  },
+  {
+   "component": "50-vidstab.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-vidstab_4775a069821691e584b2eb878047d58081f140d98fc8d3c759766f099723179e.tar.xz",
+   "repo": "https://github.com/georgmartius/vid.stab.git",
+   "revision": "e2445c4081658318223762a696eb1c645c2d7168",
+   "download": "git-mini-clone \"https://github.com/georgmartius/vid.stab.git\" \"e2445c4081658318223762a696eb1c645c2d7168\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-vidstab.tar.xz",
+   "sha256": "d7208535d5afddc458ac450c1b71b5ca8a30cc7d12f5ff865a8f1fb0914f8558",
+   "size": 248996
+  },
+  {
+   "component": "50-vvenc.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-vvenc_62c703cb836193bf30f68c8dc95bdce4826409c347aa6ae6dd8bba9d0501bb46.tar.xz",
+   "repo": "https://github.com/fraunhoferhhi/vvenc.git",
+   "revision": "7804c92e133983e5d81c88d0ae642201d73ee457",
+   "download": "git-mini-clone \"https://github.com/fraunhoferhhi/vvenc.git\" \"7804c92e133983e5d81c88d0ae642201d73ee457\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-vvenc.tar.xz",
+   "sha256": "9e24c3c41783f60417f800a46a6eff3154526165647e09389f375ea33b70fc64",
+   "size": 1776392
+  },
+  {
+   "component": "50-x264.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-x264_7aee4cf46b7c0eff1a5ad3d23ae43a29562065ef2866a4a883d7ad2db0fb755d.tar.xz",
+   "repo": "https://code.videolan.org/videolan/x264.git",
+   "revision": "0480cb05fa188d37ae87e8f4fd8f1aea3711f7ee",
+   "download": "git-mini-clone \"https://code.videolan.org/videolan/x264.git\" \"0480cb05fa188d37ae87e8f4fd8f1aea3711f7ee\" \".\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-x264.tar.xz",
+   "sha256": "6a71114a6978feeb9e06616c11adb319862a1f80c4f715e2d7ebd55f359890a1",
+   "size": 747592
+  },
+  {
+   "component": "50-x265.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-x265_7e39007b8101f4f574e39b282f6d5a995e4f4707f0e2f09ba7821f012100e44a.tar.xz",
+   "repo": "https://github.com/Multicorewareinc/x265.git",
+   "revision": "217c4f9b88a06513afb7ea44d55b832d6618f80c",
+   "download": "git clone --filter=blob:none \"https://github.com/Multicorewareinc/x265.git\" . && git checkout \"217c4f9b88a06513afb7ea44d55b832d6618f80c\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-x265.tar.xz",
+   "sha256": "451c348433246b6674ae16dab568df8723695dce5979f3c8102656727d0c7fea",
+   "size": 1343572
+  },
+  {
+   "component": "50-xavs2.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-xavs2_983aacbab6d33318bf9c4742b41a1ed9d42afc12a0493ba97d07404a99734009.tar.xz",
+   "repo": "https://github.com/pkuvcl/xavs2.git",
+   "revision": "eae1e8b9d12468059bdd7dee893508e470fa83d8",
+   "download": "git clone \"https://github.com/pkuvcl/xavs2.git\" . && git checkout \"eae1e8b9d12468059bdd7dee893508e470fa83d8\"",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-xavs2.tar.xz",
+   "sha256": "f0bf6de93776e0ea0bde5ff37bdeffd1d132e93322bd852b67b7ca964f7d2df1",
+   "size": 510296
+  },
+  {
+   "component": "50-xvid.sh",
+   "prefetched": "Xvid trunk/xvidcore r2204 (svn.xvid.org, repository UUID 060a26f8-e6a2-0410-8959-474133d486e0), retrieved from the Software Heritage archive because svn.xvid.org refuses automated checkouts: origin http://svn.xvid.org, snapshot swh:1:snp:fee9a0da753125bec1e9f2dfcf07bdc05e78f55f (visit 2026-12-08), revision swh:1:rev:fbfcdf3aa5bf2c8ec4bee759a946125746dae5f7 (svn_revision 2204, svn_repo_uuid as above, \"fix build with GCC 15 (-std=gnu23)\", 2026-05-19), directory trunk/xvidcore = swh:1:dir:9e76e1ee5373afb756a57c6380f252eeefc96336 (vault tarball sha256 8b8afd50408ccb5ed526050c24a02f731bbaee3b7773f90f379a12b5c433f578). Verified 2026-12-09: the unpacked tree's git tree hash equals that directory id; all 148 files checked out from svn.xvid.org@2204 before it refused access match it byte for byte against the server's own SHA-1 checksums. Packed as ./xvid/ like the recipe's checkout. Difference from an svn checkout: svn:keywords ($Id$, $Date$, ...) are unexpanded; they occur only in comments and plain-text docs, so the compiled library is unaffected.",
+   "cache_name": "50-xvid_03619a39e7e15a372b56fc954435c35668ed47258d7e7d3f2e47ba521e3b884f.tar.xz",
+   "repo": "https://svn.xvid.org/trunk/xvidcore",
+   "revision": "2204",
+   "download": "retry-tool sh -c \"rm -rf xvid && svn --non-interactive checkout --username 'anonymous' --password '' 'https://svn.xvid.org/trunk/xvidcore@2204' xvid\" && cd xvid",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-xvid.tar.xz",
+   "sha256": "a894cc0e5a22f5d6611a5591711e792b4251ca58bb923559bef822d49400e568",
+   "size": 550056
+  },
+  {
+   "component": "50-zimg.sh",
+   "image": "ghcr.io/btbn/ffmpeg-builds/base@sha256:61b8aef6878ee3f87b7054e6aea12caaf742e9fe7fc5e3f08c77320bff0b9b1a",
+   "cache_name": "50-zimg_7ac9b5905a13db62bae8b61a2a7b3806f25a5f3e173cc0c6c79edf9f38d8b437.tar.xz",
+   "repo": "https://github.com/sekrit-twc/zimg.git",
+   "revision": "67e0603271c080e22c8429856dd4a8a56587e61e",
+   "download": "git-mini-clone \"https://github.com/sekrit-twc/zimg.git\" \"67e0603271c080e22c8429856dd4a8a56587e61e\" \".\"\ngit submodule update --init --recursive --depth=1",
+   "pins": [
+    "linux-x86_64",
+    "windows-x86_64"
+   ],
+   "file": "stage-50-zimg.tar.xz",
+   "sha256": "0d84867b2a4dea83929d5681ad6e52647b1cadd935a77d621de8b9b8dd838dfe",
+   "size": 990884
+  }
+ ]
+}

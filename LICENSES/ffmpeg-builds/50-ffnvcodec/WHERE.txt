@@ -1,0 +1,1 @@
+nv-codec-headers (ffnvcodec) has no separate licence file. Each header carries its own MIT-style notice at the top (for example ffnvcodec/include/ffnvcodec/nvEncodeAPI.h in stage-50-ffnvcodec.tar.xz).
