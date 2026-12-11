@@ -10,7 +10,9 @@ repository itself holds the manifests, checksums, licence texts and this documen
 
 ## Status
 
-See [`STATUS.md`](STATUS.md). A release is marked complete only when every component of every bundle is included.
+Both bundles are complete. See [`STATUS.md`](STATUS.md) for what was verified, the Xvid provenance record, and
+what was **not** tested: the binaries have not been rebuilt from these bundles. A release is marked complete
+only when every component of every bundle is included.
 
 ## Which binaries each bundle covers
 

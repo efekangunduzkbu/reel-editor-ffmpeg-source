@@ -1,14 +1,25 @@
 # Status
 
-Last updated 2026-12-09.
+Last updated 2026-12-10.
 
 | Bundle | Covers | Components | Content | Release |
 |---|---|---|---|---|
-| `ffmpeg-builds` | Linux x86-64, Windows x86-64 | 126 | complete (see the Xvid note) | `ffmpeg-builds-n9.1-15-gf808c539ae-gpl-2026-12-08` (pre-release) |
-| `riedl` | macOS arm64 | 39 | complete | `riedl-9.1-arm64-1795207104` (pre-release) |
+| `ffmpeg-builds` | Linux x86-64, Windows x86-64 | 126 | complete (see the Xvid note) | `ffmpeg-builds-n9.1-15-gf808c539ae-gpl-2026-12-08` |
+| `riedl` | macOS arm64 | 39 | complete | `riedl-9.1-arm64-1795207104` |
 
-Both releases are marked **pre-release** until the project owner has reviewed this first publication, including
-the Xvid note below. The flag changes nothing about the files.
+Both releases are **complete**: every component of every bundle is included. The project owner reviewed this
+publication, including the Xvid note below, and approved it on 2026-12-10. Until then both were published as
+pre-releases with the same files; no file changed when that flag was removed.
+
+## What has and has not been verified
+
+- Verified: every archive's SHA-256 matches `SHA256SUMS` after download from these releases; building the bundles
+  twice produced byte-identical archives and manifests; each component's revision comes from the recipe at the
+  pinned commit (see each bundle's `README.md`).
+- **Not verified:** the binaries have **not** been rebuilt from these bundles, so we make no claim that a rebuild
+  reproduces them, bit for bit or otherwise. The bundles are the complete corresponding source; they are not
+  an independently verified reproducible build. The rebuild steps in each bundle's `README.md` follow the
+  recipes' own scripts but have not been test-run.
 
 ## Xvid (`ffmpeg-builds`, stage `50-xvid.sh`)
 
@@ -28,4 +39,5 @@ How it was verified (2026-12-09):
 
 One known difference from an `svn checkout`: SVN keywords such as `$Id$` and `$Date$` are not expanded. They occur only
 in comments and plain-text documents, so the compiled library is the same. The archive is packed as `./xvid/`, the
-same layout as the recipe's checkout. Its manifest entry (`prefetched`) records all of this.
+same layout as the recipe's checkout. Its manifest entry (`prefetched`) records all of this. The project owner
+accepted this copy as Xvid's corresponding source on 2026-12-10.
